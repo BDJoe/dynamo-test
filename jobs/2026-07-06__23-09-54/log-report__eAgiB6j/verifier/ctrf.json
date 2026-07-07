@@ -1,0 +1,77 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 5,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1783393796.7606633,
+            "stop": 1783393796.7763436
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.000255679000474629,
+                "start": 1783393796.7674062,
+                "stop": 1783393796.7677894,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_nonempty",
+                "status": "passed",
+                "duration": 0.00021420099892566213,
+                "start": 1783393796.7679076,
+                "stop": 1783393796.7682297,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_valid_json",
+                "status": "passed",
+                "duration": 0.00020881000000372296,
+                "start": 1783393796.7683294,
+                "stop": 1783393796.7686386,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_contains_total_requests",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0002954339997813804,
+                "start": 1783393796.7687335,
+                "stop": 1783393796.7755065,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_contains_total_requests():\n        \"\"\"The report file contains the total_requests key.\"\"\"\n        import json\n    \n        with open(\"/app/report.json\") as f:\n            data = json.load(f)\n            assert \"total_requests\" in data, \"report.json does not contain total_requests\"\n>           assert isinstance(data[\"total_requests\"], int), (\n                \"total_requests is not an integer\"\n            )\nE           AssertionError: total_requests is not an integer\nE           assert False\nE            +  where False = isinstance(' wrong', int)\n\n/tests/test_outputs.py:32: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_report_contains_unique_ips",
+                "status": "passed",
+                "duration": 0.0001992939987758291,
+                "start": 1783393796.7756193,
+                "stop": 1783393796.7758965,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_contains_top_path",
+                "status": "passed",
+                "duration": 0.0001778050000211806,
+                "start": 1783393796.7760122,
+                "stop": 1783393796.776257,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

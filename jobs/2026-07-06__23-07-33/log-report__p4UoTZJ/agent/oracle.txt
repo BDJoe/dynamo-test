@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/solution/solve.py", line 20, in <module>
+    "total_requests": total + " wrong",
+                      ~~~~~~^~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'int' and 'str'

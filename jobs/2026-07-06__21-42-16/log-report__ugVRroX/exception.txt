@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py", line 350, in run
+    await self._prepare()
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py", line 379, in _prepare
+    await self._setup_agent_environment()
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py", line 1097, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py", line 1103, in _start_agent_environment
+    await asyncio.wait_for(
+    ...<4 lines>...
+    )
+  File "/home/joe/.local/share/uv/python/cpython-3.13.13-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 859, in start
+    await self._run_docker_compose_command(["build"])
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 625, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__ugvrrox__env --project-directory /home/joe/Dev/log-report/environment -f /tmp/tmpcei_f142/log-report__ugVRroX__env-docker-compose-resources.json -f /home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpjgqjxtku/docker-compose-mounts.json build. Return code: 125. Stdout: unknown flag: --project-name
+
+Usage:  docker [OPTIONS] COMMAND [ARG...]
+
+Run 'docker --help' for more information
+. Stderr: None. 

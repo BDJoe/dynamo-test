@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "."
+    },
+    "trial_name": "log-report__GP8WhNx",
+    "trials_dir": "jobs/2026-07-06__23-05-37",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "dd1ff792-9148-4ffa-aaa8-8980d9cda58e"
+}

@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 6 items
+
+../tests/test_outputs.py ...F..                                          [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_report_contains_total_requests ______________________
+
+    def test_report_contains_total_requests():
+        """The report file contains the total_requests key."""
+        import json
+    
+        with open("/app/report.json") as f:
+            data = json.load(f)
+            assert "total_requests" in data, "report.json does not contain total_requests"
+>           assert isinstance(data["total_requests"], int), (
+                "total_requests is not an integer"
+            )
+E           AssertionError: total_requests is not an integer
+E           assert False
+E            +  where False = isinstance(' wrong', int)
+
+/tests/test_outputs.py:32: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists
+PASSED ../tests/test_outputs.py::test_report_nonempty
+PASSED ../tests/test_outputs.py::test_report_valid_json
+PASSED ../tests/test_outputs.py::test_report_contains_unique_ips
+PASSED ../tests/test_outputs.py::test_report_contains_top_path
+FAILED ../tests/test_outputs.py::test_report_contains_total_requests - Assert...
+========================= 1 failed, 5 passed in 0.01s ==========================

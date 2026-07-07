@@ -1,0 +1,56 @@
+Trial log-report__vAh9fV9 failed: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__vah9fv9__env --project-directory /home/joe/Dev/log-report/environment -f /tmp/tmpuh5r_5lq/log-report__vAh9fV9__env-docker-compose-resources.json -f /home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpb45iri3n/docker-compose-mounts.json build. Return code: 1. Stdout: time="2026-07-06T21:52:23-04:00" level=warning msg="Docker Compose requires buildx plugin to be installed"
+ Image log-report__vah9fv9__env-main Building 
+ Image log-report__vah9fv9__env-main Building 
+Sending build context to Docker daemon     758B
+Error response from daemon: dockerfile parse error on line 8: unknown instruction: .py (did you mean copy?)
+. Stderr: None. 
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py", line 350, in run
+    await self._prepare()
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py", line 379, in _prepare
+    await self._setup_agent_environment()
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py", line 1097, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py", line 1103, in _start_agent_environment
+    await asyncio.wait_for(
+    ...<4 lines>...
+    )
+  File "/home/joe/.local/share/uv/python/cpython-3.13.13-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 859, in start
+    await self._run_docker_compose_command(["build"])
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 625, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__vah9fv9__env --project-directory /home/joe/Dev/log-report/environment -f /tmp/tmpuh5r_5lq/log-report__vAh9fV9__env-docker-compose-resources.json -f /home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpb45iri3n/docker-compose-mounts.json build. Return code: 1. Stdout: time="2026-07-06T21:52:23-04:00" level=warning msg="Docker Compose requires buildx plugin to be installed"
+ Image log-report__vah9fv9__env-main Building 
+ Image log-report__vah9fv9__env-main Building 
+Sending build context to Docker daemon     758B
+Error response from daemon: dockerfile parse error on line 8: unknown instruction: .py (did you mean copy?)
+. Stderr: None. 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1019, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1004, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker_unix.py", line 186, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "/home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 625, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__vah9fv9__env --project-directory /home/joe/Dev/log-report/environment -f /tmp/tmpuh5r_5lq/log-report__vAh9fV9__env-docker-compose-resources.json -f /home/joe/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpb45iri3n/docker-compose-mounts.json cp main:/app/report.json jobs/2026-07-06__21-52-23/log-report__vAh9fV9/artifacts/app/report.json. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
